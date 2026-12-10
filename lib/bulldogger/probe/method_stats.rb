@@ -81,7 +81,7 @@ module Bulldogger
         @merged = false
       end
 
-      #: (TracePoint tp, Thread::Backtrace::Location? caller_location) -> void
+      #: (_CallEvent tp, Thread::Backtrace::Location? caller_location) -> void
       def record_call(tp, caller_location)
         local = thread_local
         local.calls += 1
@@ -96,7 +96,7 @@ module Bulldogger
       # never actually did), so it updates the thread-local @raised
       # instead of @returns and never touches the returns bucket at
       # all.
-      #: (TracePoint tp, raised: bool) -> void
+      #: (_CallEvent tp, raised: bool) -> void
       def record_return(tp, raised:)
         local = thread_local
         if raised

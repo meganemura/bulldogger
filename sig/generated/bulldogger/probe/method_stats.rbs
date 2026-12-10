@@ -72,8 +72,8 @@ module Bulldogger
       # : (target: Target, formatter: Formatter, redactor: Redactor, max_samples: Integer) -> void
       def initialize: (target: Target, formatter: Formatter, redactor: Redactor, max_samples: Integer) -> void
 
-      # : (TracePoint tp, Thread::Backtrace::Location? caller_location) -> void
-      def record_call: (TracePoint tp, Thread::Backtrace::Location? caller_location) -> void
+      # : (_CallEvent tp, Thread::Backtrace::Location? caller_location) -> void
+      def record_call: (_CallEvent tp, Thread::Backtrace::Location? caller_location) -> void
 
       # raised: true means RaiseTracker's raise-exit discriminator
       # fired for this return -- this call must not be counted as a
@@ -81,8 +81,8 @@ module Bulldogger
       # never actually did), so it updates the thread-local @raised
       # instead of @returns and never touches the returns bucket at
       # all.
-      # : (TracePoint tp, raised: bool) -> void
-      def record_return: (TracePoint tp, raised: bool) -> void
+      # : (_CallEvent tp, raised: bool) -> void
+      def record_return: (_CallEvent tp, raised: bool) -> void
 
       # : () -> json
       def to_h: () -> json

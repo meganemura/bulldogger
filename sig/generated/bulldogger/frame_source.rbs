@@ -40,8 +40,8 @@ module Bulldogger
     # : () -> Symbol
     def mode: () -> Symbol
 
-    # : (TracePoint tp) -> [Array[json], Integer]
-    def capture: (TracePoint tp) -> [ Array[json], Integer ]
+    # : (_RaiseEvent tp) -> [Array[json], Integer]
+    def capture: (_RaiseEvent tp) -> [ Array[json], Integer ]
 
     private
 
@@ -51,23 +51,23 @@ module Bulldogger
     # : () -> bool
     def capture_frames_available?: () -> bool
 
-    # : (TracePoint tp) -> [Array[json], Integer]
-    def capture_via_debugger: (TracePoint tp) -> [ Array[json], Integer ]
+    # : (_RaiseEvent tp) -> [Array[json], Integer]
+    def capture_via_debugger: (_RaiseEvent tp) -> [ Array[json], Integer ]
 
     # : (untyped frame_info, Integer index) -> json
     def build_frame: (untyped frame_info, Integer index) -> json
 
-    # : (TracePoint tp) -> [Array[json], Integer]
-    def capture_degraded: (TracePoint tp) -> [ Array[json], Integer ]
+    # : (_RaiseEvent tp) -> [Array[json], Integer]
+    def capture_degraded: (_RaiseEvent tp) -> [ Array[json], Integer ]
 
-    # : (TracePoint tp) -> Array[Thread::Backtrace::Location]
-    def degraded_locations: (TracePoint tp) -> Array[Thread::Backtrace::Location]
+    # : (_RaiseEvent tp) -> Array[Thread::Backtrace::Location]
+    def degraded_locations: (_RaiseEvent tp) -> Array[Thread::Backtrace::Location]
 
-    # : (TracePoint tp, Thread::Backtrace::Location location, Integer index) -> json
-    def build_degraded_frame: (TracePoint tp, Thread::Backtrace::Location location, Integer index) -> json
+    # : (_RaiseEvent tp, Thread::Backtrace::Location location, Integer index) -> json
+    def build_degraded_frame: (_RaiseEvent tp, Thread::Backtrace::Location location, Integer index) -> json
 
-    # : (TracePoint tp) -> [Hash[String, json], Integer]
-    def build_frame0_locals: (TracePoint tp) -> [ Hash[String, json], Integer ]
+    # : (_RaiseEvent tp) -> [Hash[String, json], Integer]
+    def build_frame0_locals: (_RaiseEvent tp) -> [ Hash[String, json], Integer ]
 
     # : (Binding binding) -> [Hash[String, json], Integer]
     def build_locals: (Binding binding) -> [ Hash[String, json], Integer ]

@@ -1,17 +1,20 @@
 # frozen_string_literal: true
 
 require "test_helper"
+require_relative "../support/real_trace_point"
 
 # Session#dispatch is the probe TracePoint hook's body (`TracePoint.new
 # (:call, :return) { |tp| dispatch(tp, stats) }`), only ever called
 # from inside that hook in production, which stdlib Coverage cannot
 # reliably observe (see test/unit/tracepoint_coverage_blind_spot_test.rb). dispatch only ever reads
 # tp.event -- everything else it does routes through RaiseTracker (its
-# own real singleton) or is handed untouched to stats -- so a double
-# needs only an #event method; no captured-real-tp fidelity concern
-# applies to a field this method never reads.
+# own real singleton) or is handed untouched to stats -- so the double
+# sets only #event; no captured-real-tp fidelity concern applies to a
+# field this method never reads. It is the shared Double, not a
+# one-member Struct, because dispatch hands tp on to stats, and the type
+# stats takes it as names the other readers too.
 class ProbeSessionDispatchTest < Minitest::Test
-  TPStub = Struct.new(:event)
+  TPStub = Bulldogger::TestSupport::Double
 
   RecordingStats = Struct.new(:calls, :returns) do
     def initialize
@@ -41,7 +44,7 @@ class ProbeSessionDispatchTest < Minitest::Test
   def test_dispatch_on_call_pushes_a_checkpoint_and_forwards_to_record_call
     session = new_session
     stats = RecordingStats.new
-    tp = TPStub.new(:call)
+    tp = TPStub.new(event: :call)
 
     session.send(:dispatch, tp, stats)
 
@@ -54,7 +57,7 @@ class ProbeSessionDispatchTest < Minitest::Test
     stats = RecordingStats.new
     @tracker.push_checkpoint
 
-    session.send(:dispatch, TPStub.new(:return), stats)
+    session.send(:dispatch, TPStub.new(event: :return), stats)
 
     assert_equal 1, stats.returns.size
     assert_equal false, stats.returns.first[1]
@@ -68,7 +71,7 @@ class ProbeSessionDispatchTest < Minitest::Test
     begin
       raise "boom"
     ensure
-      session.send(:dispatch, TPStub.new(:return), stats)
+      session.send(:dispatch, TPStub.new(event: :return), stats)
     end
   rescue RuntimeError
     assert_equal true, stats.returns.first[1]
@@ -84,7 +87,13 @@ class ProbeSessionDispatchTest < Minitest::Test
       raise "stats exploded"
     end
 
-    session.send(:dispatch, TPStub.new(:call), exploding_stats)
+    # Not reached by a :call; it makes the stand-in a whole _CallRecorder,
+    # the type dispatch declares for stats.
+    def exploding_stats.record_return(*)
+      raise "stats exploded"
+    end
+
+    session.send(:dispatch, TPStub.new(event: :call), exploding_stats)
   end
 
   private

@@ -133,7 +133,7 @@ module Bulldogger
         Thread.current[COUNTER_KEY] || 0
       end
 
-      #: (TracePoint tp) -> void
+      #: (_RaiseEvent tp) -> void
       def on_raise(tp)
         Thread.current[COUNTER_KEY] = counter + 1
         Thread.current[CLASS_KEY] = exception_class_name(tp.raised_exception)

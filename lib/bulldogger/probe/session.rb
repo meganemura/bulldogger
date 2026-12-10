@@ -154,7 +154,7 @@ module Bulldogger
       # the single most expensive thing this hook does -- 4-5x the
       # cost of TracePoint's own dispatch -- and building frames this
       # code never reads was pure waste.
-      #: (TracePoint tp, MethodStats stats) -> void
+      #: (_CallEvent tp, _CallRecorder stats) -> void
       def dispatch(tp, stats)
         case tp.event
         when :call

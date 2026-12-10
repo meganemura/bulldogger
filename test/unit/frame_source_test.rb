@@ -59,7 +59,9 @@ class FrameSourceTest < Minitest::Test
     qty = 42
     rows = [1, 2, 3]
     [qty, rows] # read once so -w doesn't call these unused
-    frames, omitted = frame_source.capture(nil) # capture_frames mode never reads tp
+    # capture_frames mode never reads tp, but a real hook always has one.
+    tp = Bulldogger::TestSupport.capture_raise { raise "unread" }
+    frames, omitted = frame_source.capture(tp)
 
     assert_equal 0, omitted
     frame_with_qty = frames.find { |f| f["locals"].key?("qty") }
@@ -73,7 +75,8 @@ class FrameSourceTest < Minitest::Test
     Bulldogger.config.max_frames = 1
     frame_source = build_frame_source
 
-    _frames, omitted = frame_source.capture(nil)
+    tp = Bulldogger::TestSupport.capture_raise { raise "unread" }
+    _frames, omitted = frame_source.capture(tp)
 
     assert_operator omitted, :>, 0
   end

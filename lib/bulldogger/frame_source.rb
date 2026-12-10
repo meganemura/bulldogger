@@ -50,7 +50,7 @@ module Bulldogger
       @mode ||= resolve_mode
     end
 
-    #: (TracePoint tp) -> [Array[json], Integer]
+    #: (_RaiseEvent tp) -> [Array[json], Integer]
     def capture(tp)
       mode == :capture_frames ? capture_via_debugger(tp) : capture_degraded(tp)
     end
@@ -81,7 +81,7 @@ module Bulldogger
       false
     end
 
-    #: (TracePoint tp) -> [Array[json], Integer]
+    #: (_RaiseEvent tp) -> [Array[json], Integer]
     def capture_via_debugger(tp)
       frame_infos = DEBUGGER__.capture_frames(@skip_path_prefix)
       kept = frame_infos.first(@config.max_frames)
@@ -106,7 +106,7 @@ module Bulldogger
       frame
     end
 
-    #: (TracePoint tp) -> [Array[json], Integer]
+    #: (_RaiseEvent tp) -> [Array[json], Integer]
     def capture_degraded(tp)
       locations = degraded_locations(tp)
       kept = locations.first(@config.max_frames)
@@ -114,7 +114,7 @@ module Bulldogger
       [frames, locations.size - kept.size]
     end
 
-    #: (TracePoint tp) -> Array[Thread::Backtrace::Location]
+    #: (_RaiseEvent tp) -> Array[Thread::Backtrace::Location]
     def degraded_locations(tp)
       locations = tp.raised_exception.backtrace_locations
       return locations if locations
@@ -125,7 +125,7 @@ module Bulldogger
       Array(caller_locations).reject { |location| location.path&.start_with?(@skip_path_prefix) }
     end
 
-    #: (TracePoint tp, Thread::Backtrace::Location location, Integer index) -> json
+    #: (_RaiseEvent tp, Thread::Backtrace::Location location, Integer index) -> json
     def build_degraded_frame(tp, location, index)
       frame = {
         "index" => index,
@@ -144,7 +144,7 @@ module Bulldogger
       frame
     end
 
-    #: (TracePoint tp) -> [Hash[String, json], Integer]
+    #: (_RaiseEvent tp) -> [Hash[String, json], Integer]
     def build_frame0_locals(tp)
       binding = tp.binding
       binding ? build_locals(binding) : [{}, 0]

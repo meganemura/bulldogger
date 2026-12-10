@@ -28,6 +28,29 @@ module Bulldogger
   #
   #   # A document written to or read from JSON, with string keys.
   #   type json = Hash[String, untyped]
+  #
+  #   # The readers of a :raise TracePoint that the :raise hooks use. The
+  #   # hooks take these interfaces, not TracePoint, because unit tests pass
+  #   # a replay of a real event (test/support/real_trace_point.rb): a
+  #   # TracePoint refuses every reader once its callback returns.
+  #   interface _RaiseEvent
+  #     def raised_exception: () -> Exception
+  #     def binding: () -> Binding?
+  #     def self: () -> untyped
+  #   end
+  #
+  #   # The readers of a :call or :return TracePoint that probe uses.
+  #   interface _CallEvent
+  #     def event: () -> Symbol
+  #     def binding: () -> Binding?
+  #     def return_value: () -> untyped
+  #   end
+  #
+  #   # What the probe hook hands each :call and :return to.
+  #   interface _CallRecorder
+  #     def record_call: (_CallEvent tp, Thread::Backtrace::Location? caller_location) -> void
+  #     def record_return: (_CallEvent tp, raised: bool) -> void
+  #   end
 
   # @rbs self.@default: Instance?
 

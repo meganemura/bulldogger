@@ -100,8 +100,8 @@ module Bulldogger
       # : () -> Integer
       def counter: () -> Integer
 
-      # : (TracePoint tp) -> void
-      def on_raise: (TracePoint tp) -> void
+      # : (_RaiseEvent tp) -> void
+      def on_raise: (_RaiseEvent tp) -> void
 
       # : () -> void
       def on_rescue: () -> void

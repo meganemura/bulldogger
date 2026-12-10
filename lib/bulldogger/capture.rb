@@ -104,7 +104,7 @@ module Bulldogger
     # the app was raising. `rescue Exception`, not `StandardError`,
     # because even a NoMemoryError or SystemStackError surfacing from
     # our own code here must not propagate into the app's raise path.
-    #: (TracePoint tp) -> nil
+    #: (_RaiseEvent tp) -> nil
     def handle_raise(tp)
       @raise_count += 1
       exception = tp.raised_exception

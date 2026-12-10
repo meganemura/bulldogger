@@ -44,7 +44,7 @@ module Bulldogger
       addressable?(fid, index, verb, stderr)
     end
 
-    #: (String? index, Hash[String, String?] current, String verb, IO stderr) -> bool
+    #: (String? index, Hash[String, String?] current, String verb, IO | StringIO stderr) -> bool
     def index_state_matches?(index, current, verb, stderr)
       return true unless index
 
@@ -74,7 +74,7 @@ module Bulldogger
     # from a real call by pattern alone. Skipped without --index: there
     # is no data source to tell a block from a call in that case, so a
     # block fid run without an index still runs silently, as before.
-    #: (String fid, String? index, String verb, IO stderr) -> bool
+    #: (String fid, String? index, String verb, IO | StringIO stderr) -> bool
     def addressable?(fid, index, verb, stderr)
       return true unless index
 

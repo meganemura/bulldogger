@@ -98,10 +98,11 @@ class ProbeSessionDispatchTest < Minitest::Test
 
   private
 
-  # targets: [] and run: nil are safe here -- dispatch never touches
-  # @targets or @run, only RaiseTracker.instance (a real, shared
-  # singleton) and whatever stats double this test passes in directly.
+  # targets: [] is safe here -- dispatch never touches @targets or @run,
+  # only RaiseTracker.instance (a real, shared singleton) and whatever
+  # stats double this test passes in directly. The Run is real but
+  # unused, and a Run creates no directory until something asks for it.
   def new_session
-    Bulldogger::Probe::Session.new(targets: [], config: Bulldogger.config, run: nil)
+    Bulldogger::Probe::Session.new(targets: [], config: Bulldogger.config, run: Bulldogger::Run.new(config: Bulldogger.config))
   end
 end

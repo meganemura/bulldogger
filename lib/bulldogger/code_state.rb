@@ -8,8 +8,6 @@ module Bulldogger
   # Reads the Git marker that identifies one run's source state.
   # Evidence storage and marker comparison stay outside this module.
   module CodeState
-    module_function
-
     # Git commands cost milliseconds, so callers compute this marker once per run.
     # Raise hooks must not call this method.
     #: (?String directory) -> Hash[String, String?]
@@ -27,6 +25,17 @@ module Bulldogger
     rescue Errno::ENOENT
       null_state
     end
+
+    module_function :capture
+
+    # RBS self? always exports its singleton copy. The helpers are
+    # private on both sides, so share their private signatures.
+    # @rbs!
+    #   extend CodeState
+    #   private
+
+    # @rbs skip
+    module_function
 
     #: (String directory, *String arguments) -> [String, Process::Status]
     def git(directory, *arguments)

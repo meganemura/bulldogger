@@ -7,8 +7,6 @@ module Bulldogger
   # Builds framework test selectors and complete shell rerun commands.
   # Replay execution and process management stay outside this module.
   module RerunCommand
-    module_function
-
     #: (test_info? test) -> String?
     def build(test)
       return nil unless test && test[:file] && test[:seed]
@@ -31,6 +29,19 @@ module Bulldogger
     def rspec_location(test)
       "#{test[:file]}:#{test[:line]}" if test[:file] && test[:line]
     end
+
+    module_function :build
+    module_function :minitest_method
+    module_function :rspec_location
+
+    # RBS self? always exports its singleton copy. The helpers are
+    # private on both sides, so share their private signatures.
+    # @rbs!
+    #   extend RerunCommand
+    #   private
+
+    # @rbs skip
+    module_function
 
     #: (test_info test) -> Array[String]?
     def minitest_arguments(test)

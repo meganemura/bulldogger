@@ -62,16 +62,21 @@ module Bulldogger
       # thread happened to record some of the calls.
       #: (Bucket other) -> void
       def merge!(other)
-        @count += other.count
-        other.classes.each { |klass, n| @classes[klass] += n }
-        @nil_count += other.nil_count
-        other.samples.each do |sample|
+        # Read the protected state together at merge time. RBS can only
+        # model these readers as private, so use an implicit receiver.
+        total, tally, nils, examples = other.instance_eval { [count, classes, nil_count, samples] }
+        @count += total
+        tally.each { |klass, n| @classes[klass] += n }
+        @nil_count += nils
+        examples.each do |sample|
           break if @samples.size >= @max_samples
 
           @samples << sample
         end
       end
 
+      # RBS has no protected visibility. Hide the readers from callers.
+      # @rbs! private
       protected
 
       attr_reader :count #: Integer

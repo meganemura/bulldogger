@@ -25,8 +25,6 @@ module Bulldogger
       end
     end
 
-    module_function
-
     #: (String fid, String verb) -> Target
     def parse(fid, verb)
       match = FID_PATTERN.match(fid)
@@ -43,6 +41,18 @@ module Bulldogger
 
       addressable?(fid, index, verb, stderr)
     end
+
+    module_function :parse
+    module_function :acceptable?
+
+    # RBS self? always exports its singleton copy. The helpers are
+    # private on both sides, so share their private signatures.
+    # @rbs!
+    #   extend ExecutionTarget
+    #   private
+
+    # @rbs skip
+    module_function
 
     #: (String? index, Hash[String, String?] current, String verb, IO | StringIO stderr) -> bool
     def index_state_matches?(index, current, verb, stderr)

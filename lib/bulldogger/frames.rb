@@ -12,8 +12,6 @@ module Bulldogger
   module Frames
     SCHEMA_VERSION = 1
 
-    module_function
-
     #: (Array[String] command, ?output_dir: String, ?stdout: IO | StringIO) -> Process::Status
     def run(command, output_dir: ENV.fetch("BULLDOGGER_OUTPUT_DIR", "tmp/bulldogger"), stdout: $stdout)
       raise ArgumentError, "frames requires a command after --" if command.empty?
@@ -30,6 +28,17 @@ module Bulldogger
       stdout.puts "bulldogger result: #{outcome(status)} (exit #{status.exitstatus || status.termsig})"
       status
     end
+
+    module_function :run
+
+    # RBS self? always exports its singleton copy. The helpers are
+    # private on both sides, so share their private signatures.
+    # @rbs!
+    #   extend Frames
+    #   private
+
+    # @rbs skip
+    module_function
 
     #: (String path, Array[String] command, Process::Status status) -> void
     def append_envelope(path, command, status)

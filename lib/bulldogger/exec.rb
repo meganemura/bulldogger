@@ -14,8 +14,6 @@ module Bulldogger
   module Exec
     SCHEMA_VERSION = 1
 
-    module_function
-
     #: (String fid, Array[String] command, line: Integer, statement: String, ?visit: Integer, ?index: String?, ?output_dir: String, ?stdout: IO, ?stderr: IO) -> (Process::Status | Integer)
     def run(fid, command, line:, statement:, visit: 1, index: nil, output_dir: ENV.fetch("BULLDOGGER_OUTPUT_DIR", "tmp/bulldogger"), stdout: $stdout, stderr: $stderr)
       target = ExecutionTarget.parse(fid, "exec")
@@ -69,6 +67,17 @@ module Bulldogger
       stdout.puts "bulldogger result: #{outcome} (exit #{status.exitstatus || status.termsig})"
       status
     end
+
+    module_function :run
+
+    # RBS self? always exports its singleton copy. The helpers are
+    # private on both sides, so share their private signatures.
+    # @rbs!
+    #   extend Exec
+    #   private
+
+    # @rbs skip
+    module_function
 
     #: (json summary) -> String
     def never_traced_note(summary)

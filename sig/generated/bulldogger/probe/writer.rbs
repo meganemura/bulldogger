@@ -23,21 +23,17 @@ module Bulldogger
 
       def self.mutex: () -> Thread::Mutex
 
-      attr_accessor sequence: untyped
-
-      attr_reader mutex: untyped
-
       # : (run: Run, config: Config, targets: Array[Target], stats: Hash[String, MethodStats], started_at: Time) -> String?
       def self.write: (run: Run, config: Config, targets: Array[Target], stats: Hash[String, MethodStats], started_at: Time) -> String?
 
       # : () -> Integer
-      def self.next_sequence: () -> Integer
+      private def self.next_sequence: () -> Integer
 
       # : (Array[Target] targets) -> String
-      def self.slug_for: (Array[Target] targets) -> String
+      private def self.slug_for: (Array[Target] targets) -> String
 
       # : (config: Config, targets: Array[Target], stats: Hash[String, MethodStats], started_at: Time) -> json
-      def self.payload_for: (config: Config, targets: Array[Target], stats: Hash[String, MethodStats], started_at: Time) -> json
+      private def self.payload_for: (config: Config, targets: Array[Target], stats: Hash[String, MethodStats], started_at: Time) -> json
     end
   end
 end

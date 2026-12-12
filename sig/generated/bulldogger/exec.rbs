@@ -9,10 +9,14 @@ module Bulldogger
     # : (String fid, Array[String] command, line: Integer, statement: String, ?visit: Integer, ?index: String?, ?output_dir: String, ?stdout: IO, ?stderr: IO) -> (Process::Status | Integer)
     def self?.run: (String fid, Array[String] command, line: Integer, statement: String, ?visit: Integer, ?index: String?, ?output_dir: String, ?stdout: IO, ?stderr: IO) -> (Process::Status | Integer)
 
+    extend Exec
+
+    private
+
     # : (json summary) -> String
-    def self?.never_traced_note: (json summary) -> String
+    def never_traced_note: (json summary) -> String
 
     # : (String fid, json summary) -> String
-    def self?.never_evaluated_note: (String fid, json summary) -> String
+    def never_evaluated_note: (String fid, json summary) -> String
   end
 end

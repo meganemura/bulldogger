@@ -9,10 +9,14 @@ module Bulldogger
     # : (?String directory) -> Hash[String, String?]
     def self?.capture: (?String directory) -> Hash[String, String?]
 
+    extend CodeState
+
+    private
+
     # : (String directory, *String arguments) -> [String, Process::Status]
-    def self?.git: (String directory, *String arguments) -> [ String, Process::Status ]
+    def git: (String directory, *String arguments) -> [ String, Process::Status ]
 
     # : () -> Hash[String, String?]
-    def self?.null_state: () -> Hash[String, String?]
+    def null_state: () -> Hash[String, String?]
   end
 end

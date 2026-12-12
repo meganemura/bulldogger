@@ -7,19 +7,23 @@ module Bulldogger
     # : (Array[String] command, ?stdout: IO, ?stderr: IO) -> Integer
     def self?.run: (Array[String] command, ?stdout: IO, ?stderr: IO) -> Integer
 
+    extend Preflight
+
+    private
+
     # : (Array[String] command) -> String
-    def self?.collect: (Array[String] command) -> String
+    def collect: (Array[String] command) -> String
 
     # : (String path) -> bool
-    def self?.frame_summary?: (String path) -> bool
+    def frame_summary?: (String path) -> bool
 
     # : (String path) -> Array[Array[untyped]]
-    def self?.application_frames: (String path) -> Array[Array[untyped]]
+    def application_frames: (String path) -> Array[Array[untyped]]
 
     # : (Array[Array[untyped]] first_frames, Array[Array[untyped]] second_frames) -> Integer
-    def self?.first_divergence: (Array[Array[untyped]] first_frames, Array[Array[untyped]] second_frames) -> Integer
+    def first_divergence: (Array[Array[untyped]] first_frames, Array[Array[untyped]] second_frames) -> Integer
 
     # : (Array[untyped]? frame) -> String
-    def self?.format_frame: (Array[untyped]? frame) -> String
+    def format_frame: (Array[untyped]? frame) -> String
   end
 end

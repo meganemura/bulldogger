@@ -9,8 +9,6 @@ module Bulldogger
   # Compares application frames from two isolated command runs.
   # It does not select tests or change command arguments.
   module Preflight
-    module_function
-
     #: (Array[String] command, ?stdout: IO, ?stderr: IO) -> Integer
     def run(command, stdout: $stdout, stderr: $stderr)
       raise ArgumentError, "preflight requires a command after --" if command.empty?
@@ -37,6 +35,17 @@ module Bulldogger
       stderr.puts "bulldogger preflight: failed to start or collect the command: #{error.message}"
       2
     end
+
+    module_function :run
+
+    # RBS self? always exports its singleton copy. The helpers are
+    # private on both sides, so share their private signatures.
+    # @rbs!
+    #   extend Preflight
+    #   private
+
+    # @rbs skip
+    module_function
 
     #: (Array[String] command) -> String
     def collect(command)

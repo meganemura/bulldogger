@@ -11,8 +11,6 @@ require_relative "frames"
 module Bulldogger
   module Flt
     SCHEMA_VERSION = 1
-    module_function
-
     #: (String fid, Array[String] command, ?index: String?, ?output_dir: String, ?stdout: IO, ?stderr: IO) -> (Process::Status | Integer)
     def run(fid, command, index: nil, output_dir: ENV.fetch("BULLDOGGER_OUTPUT_DIR", "tmp/bulldogger"), stdout: $stdout, stderr: $stderr)
       target = ExecutionTarget.parse(fid, "flt")
@@ -45,6 +43,17 @@ module Bulldogger
       stdout.puts "bulldogger result: #{Frames.send(:outcome, status)} (exit #{status.exitstatus || status.termsig})"
       status
     end
+
+    module_function :run
+
+    # RBS self? always exports its singleton copy. The helpers are
+    # private on both sides, so share their private signatures.
+    # @rbs!
+    #   extend Flt
+    #   private
+
+    # @rbs skip
+    module_function
 
     #: (json summary) -> String
     def never_traced_note(summary)

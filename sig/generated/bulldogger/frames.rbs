@@ -9,16 +9,20 @@ module Bulldogger
     # : (Array[String] command, ?output_dir: String, ?stdout: IO | StringIO) -> Process::Status
     def self?.run: (Array[String] command, ?output_dir: String, ?stdout: IO | StringIO) -> Process::Status
 
+    extend Frames
+
+    private
+
     # : (String path, Array[String] command, Process::Status status) -> void
-    def self?.append_envelope: (String path, Array[String] command, Process::Status status) -> void
+    def append_envelope: (String path, Array[String] command, Process::Status status) -> void
 
     # : (String path) -> json
-    def self?.read_summary: (String path) -> json
+    def read_summary: (String path) -> json
 
     # : (Array[String] command) -> Integer?
-    def self?.seed_from: (Array[String] command) -> Integer?
+    def seed_from: (Array[String] command) -> Integer?
 
     # : (Process::Status status) -> String
-    def self?.outcome: (Process::Status status) -> String
+    def outcome: (Process::Status status) -> String
   end
 end

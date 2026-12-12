@@ -42,6 +42,8 @@ module Bulldogger
       # : (Bucket other) -> void
       def merge!: (Bucket other) -> void
 
+      private
+
       attr_reader count: Integer
 
       attr_reader classes: Hash[String, Integer]

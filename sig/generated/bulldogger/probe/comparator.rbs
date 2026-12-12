@@ -18,26 +18,30 @@ module Bulldogger
       # : (String path_a, String path_b) -> json
       def self?.compare: (String path_a, String path_b) -> json
 
+      extend Comparator
+
+      private
+
       # : (json methods_a, json methods_b, Array[String] differences) -> void
-      def self?.compare_methods: (json methods_a, json methods_b, Array[String] differences) -> void
+      def compare_methods: (json methods_a, json methods_b, Array[String] differences) -> void
 
       # : (String label, json ma, json mb, Array[String] differences) -> void
-      def self?.compare_method: (String label, json ma, json mb, Array[String] differences) -> void
+      def compare_method: (String label, json ma, json mb, Array[String] differences) -> void
 
       # : (String label, json params_a, json params_b, Array[String] differences) -> void
-      def self?.compare_params: (String label, json params_a, json params_b, Array[String] differences) -> void
+      def compare_params: (String label, json params_a, json params_b, Array[String] differences) -> void
 
       # : (String prefix, json? bucket_a, json? bucket_b, Array[String] differences) -> void
-      def self?.compare_bucket: (String prefix, json? bucket_a, json? bucket_b, Array[String] differences) -> void
+      def compare_bucket: (String prefix, json? bucket_a, json? bucket_b, Array[String] differences) -> void
 
       # : (String prefix, Array[untyped] samples_a, Array[untyped] samples_b, Array[String] differences) -> void
-      def self?.compare_samples: (String prefix, Array[untyped] samples_a, Array[untyped] samples_b, Array[String] differences) -> void
+      def compare_samples: (String prefix, Array[untyped] samples_a, Array[untyped] samples_b, Array[String] differences) -> void
 
       # : (Array[untyped] samples) -> Array[untyped]
-      def self?.normalize_samples: (Array[untyped] samples) -> Array[untyped]
+      def normalize_samples: (Array[untyped] samples) -> Array[untyped]
 
       # : (Array[String] differences, String label, String field, untyped value_a, untyped value_b) -> void
-      def self?.add_diff: (Array[String] differences, String label, String field, untyped value_a, untyped value_b) -> void
+      def add_diff: (Array[String] differences, String label, String field, untyped value_a, untyped value_b) -> void
     end
   end
 end

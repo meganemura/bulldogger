@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The generated signatures keep private module helpers and protected probe bucket readers out of the public API.
 - The gem ships RBS signatures in `sig/generated/`, written by rbs-inline from the type comments in `lib/` and checked with Steep. It leaves out the files that run inside the observed test process: the Minitest and RSpec integrations and the `exec`, `flt`, and `frames` collectors.
 
 ## 0.3.1

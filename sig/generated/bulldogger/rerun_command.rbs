@@ -13,10 +13,14 @@ module Bulldogger
     # : (test_info test) -> String?
     def self?.rspec_location: (test_info test) -> String?
 
-    # : (test_info test) -> Array[String]?
-    def self?.minitest_arguments: (test_info test) -> Array[String]?
+    extend RerunCommand
+
+    private
 
     # : (test_info test) -> Array[String]?
-    def self?.rspec_arguments: (test_info test) -> Array[String]?
+    def minitest_arguments: (test_info test) -> Array[String]?
+
+    # : (test_info test) -> Array[String]?
+    def rspec_arguments: (test_info test) -> Array[String]?
   end
 end

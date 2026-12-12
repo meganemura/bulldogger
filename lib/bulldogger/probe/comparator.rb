@@ -18,8 +18,6 @@ module Bulldogger
     module Comparator
       HEX_ADDRESS = /0x[0-9a-f]+/i #: Regexp
 
-      module_function
-
       #: (String path_a, String path_b) -> json
       def compare(path_a, path_b)
         a = JSON.parse(File.read(path_a))
@@ -28,6 +26,17 @@ module Bulldogger
         compare_methods(a["methods"] || {}, b["methods"] || {}, differences)
         { "identical" => differences.empty?, "differences" => differences }
       end
+
+      module_function :compare
+
+      # RBS self? always exports its singleton copy. The helpers are
+      # private on both sides, so share their private signatures.
+      # @rbs!
+      #   extend Comparator
+      #   private
+
+      # @rbs skip
+      module_function
 
       #: (json methods_a, json methods_b, Array[String] differences) -> void
       def compare_methods(methods_a, methods_b, differences)

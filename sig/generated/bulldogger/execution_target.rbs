@@ -34,8 +34,12 @@ module Bulldogger
     # : (Target target, index: String?, code_state: Hash[String, String?], verb: String, stderr: IO, fid: String) -> bool
     def self?.acceptable?: (Target target, index: String?, code_state: Hash[String, String?], verb: String, stderr: IO, fid: String) -> bool
 
+    extend ExecutionTarget
+
+    private
+
     # : (String? index, Hash[String, String?] current, String verb, IO | StringIO stderr) -> bool
-    def self?.index_state_matches?: (String? index, Hash[String, String?] current, String verb, IO | StringIO stderr) -> bool
+    def index_state_matches?: (String? index, Hash[String, String?] current, String verb, IO | StringIO stderr) -> bool
 
     # flt/exec's own collectors gate on :call/:return only (a block has
     # no Method object to resolve a targeted TracePoint against), so a
@@ -47,15 +51,15 @@ module Bulldogger
     # is no data source to tell a block from a call in that case, so a
     # block fid run without an index still runs silently, as before.
     # : (String fid, String? index, String verb, IO | StringIO stderr) -> bool
-    def self?.addressable?: (String fid, String? index, String verb, IO | StringIO stderr) -> bool
+    def addressable?: (String fid, String? index, String verb, IO | StringIO stderr) -> bool
 
     # : (String index, String fid) -> json?
-    def self?.frame_record: (String index, String fid) -> json?
+    def frame_record: (String index, String fid) -> json?
 
     # Walks the parent chain from a block frame to the nearest ancestor
     # that application_path? would also accept: a call event (not a
     # block) inside the application, not a gem or framework frame.
     # : (String index, json record) -> String?
-    def self?.nearest_application_call: (String index, json record) -> String?
+    def nearest_application_call: (String index, json record) -> String?
   end
 end

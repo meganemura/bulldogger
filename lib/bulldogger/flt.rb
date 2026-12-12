@@ -40,7 +40,7 @@ module Bulldogger
       File.open(path, "a") { |file| file.puts JSON.generate(envelope) }
       stdout.puts "bulldogger flt: #{path}"
       stdout.puts "bulldogger note: #{never_traced_note(summary)}" if summary
-      stdout.puts "bulldogger result: #{Frames.send(:outcome, status)} (exit #{status.exitstatus || status.termsig})"
+      stdout.puts Frames.send(:result_line, status)
       status
     end
 

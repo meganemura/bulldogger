@@ -62,9 +62,9 @@ module Bulldogger
       end
       stdout.puts "bulldogger exec: #{path}"
       stdout.puts "bulldogger note: #{never_traced_note(summary)}" if summary
-      stdout.puts "bulldogger note: #{never_evaluated_note(fid, visit_summary)}" if visit_summary
+      stdout.puts "bulldogger note: #{never_evaluated_note(target.index, visit_summary)}" if visit_summary
       stdout.puts "bulldogger value: #{result.dig('value', 'value')}" if result["value"]
-      stdout.puts "bulldogger result: #{outcome} (exit #{status.exitstatus || status.termsig})"
+      stdout.puts Frames.send(:result_line, status)
       status
     end
 
@@ -86,10 +86,9 @@ module Bulldogger
     end
     private_class_method :never_traced_note
 
-    #: (String fid, json summary) -> String
-    def never_evaluated_note(fid, summary)
+    #: (Integer call_index, json summary) -> String
+    def never_evaluated_note(call_index, summary)
       visits = summary.fetch("line_visits_observed")
-      call_index = fid[/#(\d+)\z/, 1]
       "statement was never evaluated (line #{summary.fetch('line')} visited #{visits} #{visits == 1 ? 'time' : 'times'} " \
         "in call ##{call_index}, target was visit ##{summary.fetch('target_visit')})"
     end

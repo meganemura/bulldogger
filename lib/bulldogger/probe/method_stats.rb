@@ -191,7 +191,7 @@ module Bulldogger
       def record_caller(local, caller_location)
         return unless caller_location
 
-        key = "#{caller_location.path}:#{caller_location.lineno}"
+        key = "#{caller_location.path.to_s}:#{caller_location.lineno}"
         entry = local.callers[key]
         if entry
           entry[0] += 1

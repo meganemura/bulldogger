@@ -122,7 +122,7 @@ module Bulldogger
       # caller_locations here includes this hook's own frames (unlike
       # backtrace_locations, which is the app's own backtrace and never
       # contains ours), so they need the same prefix filter.
-      Array(caller_locations).reject { |location| location.path&.start_with?(@skip_path_prefix) }
+      caller_locations.reject { |location| location.path&.start_with?(@skip_path_prefix) }
     end
 
     #: (_RaiseEvent tp, Thread::Backtrace::Location location, Integer index) -> json

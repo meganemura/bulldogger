@@ -25,7 +25,7 @@ module Bulldogger
       path = "#{base_path}-#{pid}.jsonl"
       append_envelope(path, command, status)
       stdout.puts "bulldogger frames: #{path}"
-      stdout.puts "bulldogger result: #{outcome(status)} (exit #{status.exitstatus || status.termsig})"
+      stdout.puts result_line(status)
       status
     end
 
@@ -78,6 +78,13 @@ module Bulldogger
       nil
     end
     private_class_method :seed_from
+
+    #: (Process::Status status) -> String
+    def result_line(status)
+      code = status.exitstatus || status.termsig || "unknown"
+      "bulldogger result: #{outcome(status)} (exit #{code})"
+    end
+    private_class_method :result_line
 
     #: (Process::Status status) -> String
     def outcome(status)

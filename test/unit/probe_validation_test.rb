@@ -59,6 +59,21 @@ class ProbeValidationTest < Minitest::Test
                  "a disabled switch must not create a run directory, let alone write a file into it"
   end
 
+  def test_switch_turning_off_during_start_does_not_break_the_block
+    config = Bulldogger.config
+    def config.enabled
+      was_enabled = super
+      self.enabled = false
+      was_enabled
+    end
+
+    calls = 0
+    path = Bulldogger.probe("Billing::Invoice#amount") { calls += 1 }
+
+    assert_equal 1, calls
+    assert_nil path
+  end
+
   def test_disabled_switch_makes_probe_start_return_nil
     Bulldogger.config.enabled = false
 

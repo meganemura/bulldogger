@@ -16,7 +16,7 @@ module Bulldogger
     # : (json summary) -> String
     def never_traced_note: (json summary) -> String
 
-    # : (String fid, json summary) -> String
-    def never_evaluated_note: (String fid, json summary) -> String
+    # : (Integer call_index, json summary) -> String
+    def never_evaluated_note: (Integer call_index, json summary) -> String
   end
 end

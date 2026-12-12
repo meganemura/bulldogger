@@ -37,6 +37,7 @@ module Bulldogger
     #: (Target target, index: String?, code_state: Hash[String, String?], verb: String, stderr: IO, fid: String) -> bool
     def acceptable?(target, index:, code_state:, verb:, stderr:, fid:)
       return false unless target.application_path?(verb, stderr)
+      return true unless index
       return false unless index_state_matches?(index, code_state, verb, stderr)
 
       addressable?(fid, index, verb, stderr)
@@ -54,10 +55,8 @@ module Bulldogger
     # @rbs skip
     module_function
 
-    #: (String? index, Hash[String, String?] current, String verb, IO | StringIO stderr) -> bool
+    #: (String index, Hash[String, String?] current, String verb, IO | StringIO stderr) -> bool
     def index_state_matches?(index, current, verb, stderr)
-      return true unless index
-
       envelope = File.foreach(index).filter_map do |line|
         record = JSON.parse(line)
         record if record["type"] == "envelope"
@@ -84,10 +83,8 @@ module Bulldogger
     # from a real call by pattern alone. Skipped without --index: there
     # is no data source to tell a block from a call in that case, so a
     # block fid run without an index still runs silently, as before.
-    #: (String fid, String? index, String verb, IO | StringIO stderr) -> bool
+    #: (String fid, String index, String verb, IO | StringIO stderr) -> bool
     def addressable?(fid, index, verb, stderr)
-      return true unless index
-
       record = frame_record(index, fid)
       return true unless record
       return true unless record["event"] == "b_call"

@@ -51,7 +51,8 @@ module Bulldogger
 
       #: (Array[String] target_strings, config: Config, run: Run) ?{ () -> void } -> String?
       def self.run(target_strings, config:, run:)
-        unless config.enabled
+        session = start(target_strings, config: config, run: run)
+        unless session
           # The switch being off must not stop the caller's own code
           # from running -- only from being observed and written. See
           # AGENTS.md: the tool must not change what the app does.
@@ -59,7 +60,6 @@ module Bulldogger
           return nil
         end
 
-        session = start(target_strings, config: config, run: run) #: Session
         # The written path comes from session.finish, not from
         # `begin...ensure...end`'s own value (that would be the
         # block's return value): an ensure clause's result is

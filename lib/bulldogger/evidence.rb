@@ -81,7 +81,10 @@ module Bulldogger
 
     #: (Exception exception) -> json
     def build_exception_section(exception)
-      message = exception.message.to_s
+      # Exception#message delegates to user-defined #to_s, which can
+      # return nil even though the core signature promises String.
+      raw_message = exception.message #: String?
+      message = raw_message.to_s
       limit = @config.max_value_length * 5
       section = {
         "class" => exception_class_name(exception),

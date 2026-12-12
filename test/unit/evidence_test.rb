@@ -47,6 +47,37 @@ class EvidenceTest < Minitest::Test
     end
   end
 
+  def test_omitted_count_matches_the_frames_cut_from_a_capture
+    Bulldogger.config.frame_source = :degraded
+    Bulldogger.config.max_frames = 1000
+    Bulldogger.start
+
+    captures = [1000, 1].map do |limit|
+      Bulldogger.config.max_frames = limit
+      path = Bulldogger.record_failure(exception: trigger_raise, test: nil)
+      JSON.parse(File.read(path))
+    end
+    full, limited = captures
+    assert_operator full["frames"].length, :>, 1
+    refute full.key?("frames_omitted")
+    assert_equal 1, limited["frames"].length
+    assert_equal full["frames"].length - 1, limited["frames_omitted"]
+  end
+
+  def test_anonymous_exception_preserves_a_string_label_and_message
+    klass = Class.new(StandardError) do
+      def to_s = nil
+    end
+    exception = klass.new
+    assert_nil klass.name
+    assert_nil exception.message
+
+    path = Bulldogger.record_failure(exception: exception, test: nil)
+    section = JSON.parse(File.read(path)).fetch("exception")
+    assert_equal klass.to_s, section["class"]
+    assert_equal "", section["message"]
+  end
+
   def test_a_huge_exception_message_is_truncated_and_marked
     Bulldogger.start
 
@@ -95,6 +126,7 @@ class EvidenceTest < Minitest::Test
     data = JSON.parse(File.read(path))
 
     assert_equal "missed", data["capture_mode"]
+    refute data.key?("frames_omitted")
     assert_equal "evicted", data["frames_unavailable_reason"]
   end
 

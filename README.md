@@ -384,3 +384,7 @@ The [design decisions](docs/design-decisions.md) explain the evidence model and 
 ## License
 
 MIT. See `LICENSE`.
+
+---
+
+[Japanese](README.ja.md)

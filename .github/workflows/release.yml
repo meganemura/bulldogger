@@ -41,7 +41,7 @@ jobs:
           # Pinned rather than "latest": this job runs the suite as the
           # gate before a push nobody can take back, so a Ruby released
           # this morning must not decide whether a release goes out.
-          ruby-version: "4.0.10"
+          ruby-version: "4.0.6"
       # bundler-cache is off here for the same reason it is off in
       # ci.yml. It sets BUNDLE_PATH=vendor/bundle, and one acceptance
       # test builds a second bundle whose Gemfile omits debug and
